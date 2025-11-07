@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  start_time: 2025-11-07 17:05:14
+  end_time: 2025-11-07 17:05:14
+  is_published: false
+  notes: MyText
+
+two:
+  user: two
+  start_time: 2025-11-07 17:05:14
+  end_time: 2025-11-07 17:05:14
+  is_published: false
+  notes: MyText

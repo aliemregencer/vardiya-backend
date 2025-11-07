@@ -1,0 +1,45 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:16
+    container_name: postgres-vys
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: backend_development
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  web:
+    # Development Dockerfile'ı kullan
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+
+    # Geliştirme ortamında çalışacak komut
+    command: bash -c "rm -f tmp/pids/server.pid && bundle exec rails s -p 3000 -b '0.0.0.0'"
+
+    # Yerel dosyaları ve gem cache'i bağla
+    volumes:
+      - .:/rails
+      - bundle_cache:/usr/local/bundle
+
+    ports:
+      - "3000:3000"
+
+    depends_on:
+      - db
+
+    environment:
+      RAILS_ENV: development
+      DATABASE_URL: postgres://postgres:password@db:5432/backend_development
+      # Bu key'i daha sonra gerçek değeriyle güncellemelisin
+      RAILS_MASTER_KEY: efadbc7d293c84e8da69fca5e9b00d74
+
+# Volume'ları tanımla
+volumes:
+  postgres_data:
+  bundle_cache:

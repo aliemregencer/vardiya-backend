@@ -1,0 +1,19 @@
+# Dockerfile.dev (Sadece Geliştirme Ortamı için)
+
+FROM ruby:3.3.4-slim
+
+# Çalışma dizinini ayarla
+WORKDIR /rails
+
+# Gerekli sistem paketlerini (PostgreSQL client dahil) kur
+# nodejs ve yarn/npm gerekli olabilir
+RUN apt-get update -qq && \
+    apt-get install -y build-essential nodejs libpq-dev && \
+    rm -rf /var/lib/apt/lists/*
+
+# Gemfile'ı kopyala ve bağımlılıkları yükle (Bu, performansı artırır)
+COPY Gemfile Gemfile.lock ./
+RUN bundle install
+
+# Host makinedeki port 3000'i dışarı aç
+EXPOSE 3000

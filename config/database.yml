@@ -1,0 +1,21 @@
+# config/database.yml
+
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  # Dikkat: Varsayılan olarak port 5432'dir, belirtmek zorunda değilsin, ama açıkça
+  # belirtmek daha güvenli olabilir:
+  # port: 5432
+  username: postgres # Docker komutunda kullandığımız isim
+  password: password # Docker komutunda kullandığımız şifre
+  host: 127.0.0.1     # VEYA localhost kullanmalısın! Docker, 5432 portunu buraya yönlendirdi.
+
+development:
+  <<: *default
+  database: backend_development # Docker komutunda POSTGRES_DB olarak kullandığımız ad
+  # Rails socket aramayı durdurur.
+
+test:
+  <<: *default
+  database: backend_test
